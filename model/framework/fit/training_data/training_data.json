@@ -1,0 +1,57 @@
+{
+  "eos_id": "eos8vud",
+  "slug": "squid",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "partial",
+  "caveat": "The stored file holds only the 100 ring fragments the generator builds with, not its training set. It was trained on 1,058,352 molecules from MOSES, whose list the authors share on figshare.",
+  "licence_note": "ZINC gives no open licence, hence NOASSERTION, copied from the October record: free to use, but large parts may not be redistributed without permission.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "moses",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "MOSES v1 (from ZINC Clean Leads), filtered by the SQUID authors to molecules made of their 100 ring fragments",
+      "n_compounds": 1936962,
+      "label_type": "none",
+      "reason_code": "public_dataset",
+      "reason": "MOSES is a public benchmark, so it is linked; the authors' prepared 3D data is a deposit of more than 50 GB.",
+      "dataset_url": "https://media.githubusercontent.com/media/molecularsets/moses/master/data/dataset_v1.csv",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "evidence": "README of keiradams/SQUID: MOSES train and test sets, and a fragment library taken from the training set; MOSES README: 1,936,962 molecules",
+      "confidence": "high",
+      "note": "Only the MOSES training part was used. After the filter, 1,058,352 molecules trained the model and 264,589 validated it (arXiv 2210.04893, appendix). The authors link a deposit with the filtered splits and 3D data (https://figshare.com/s/3d2f8fd57d9a65fe237e, more than 50 GB); it was not opened."
+    },
+    {
+      "name": "squid-ring-fragments",
+      "status": "stored",
+      "dataset_role": "fragment-library",
+      "dataset": "100 ring fragments from the SQUID fragment library (MOSES2_training_val_AtomFragment_database.pkl)",
+      "file": "data/fragments.csv",
+      "n_rows": 100,
+      "label_type": "none",
+      "training_subset": "full",
+      "data_match": "exact",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos8vud/blob/63cae8a63b9b12eedeb0e7a62c3466ccc94a6fd0/model/checkpoints/data/MOSES2/MOSES2_training_val_AtomFragment_database.pkl",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "reason": "The generator only builds with these fragments and refuses molecules with other rings.",
+      "evidence": "SQUID/do_one.py, RING_VOCAB; README of keiradams/SQUID: 100 ring fragments and 24 atom types",
+      "confidence": "high",
+      "note": "The rows for single atoms have no SMILES and are not stored."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
